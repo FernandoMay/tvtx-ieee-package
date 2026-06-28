@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# LaTeX
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
+paper/**/*.toc
+paper/**/*.lof
+paper/**/*.lot
+paper/**/*.nav
+paper/**/*.snm
+paper/**/*.vrb
+pres/**/*.aux
+pres/**/*.log
+pres/**/*.out
+pres/**/*.nav
+pres/**/*.snm
+pres/**/*.toc
+pres/**/*.vrb
+pres/**/*.fls
+pres/**/*.fdb_latexmk
+pres/**/*.synctex.gz
+
+# OS
+.DS_Store
+Thumbs.db

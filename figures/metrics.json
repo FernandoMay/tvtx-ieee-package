@@ -1,0 +1,158 @@
+{
+  "simulator": "TVTX v1.0",
+  "description": "Adaptive Signal Optimization for Next-Generation TV Transmission Systems in Dynamic Interference Environments",
+  "comparison": [
+    {
+      "mode": "Static (64QAM 3/4)",
+      "interferer": "none",
+      "mos": 3.1224657186431632,
+      "tp": 26.497265625000008,
+      "uhd": 100.0,
+      "ber": 0.001009788719948272,
+      "outage": NaN
+    },
+    {
+      "mode": "Static (64QAM 3/4)",
+      "interferer": "co_channel",
+      "mos": 3.0983647360273427,
+      "tp": 26.497265625000008,
+      "uhd": 100.0,
+      "ber": 0.0010957537053918464,
+      "outage": NaN
+    },
+    {
+      "mode": "Static (64QAM 3/4)",
+      "interferer": "adjacent",
+      "mos": 3.1518139600076065,
+      "tp": 26.497265625000008,
+      "uhd": 100.0,
+      "ber": 0.0009282868585555824,
+      "outage": NaN
+    },
+    {
+      "mode": "Static (64QAM 3/4)",
+      "interferer": "impulsive",
+      "mos": 3.14842337856259,
+      "tp": 26.497265625000008,
+      "uhd": 100.0,
+      "ber": 0.000902276663089443,
+      "outage": NaN
+    },
+    {
+      "mode": "Static (64QAM 3/4)",
+      "interferer": "jamming",
+      "mos": 3.1123621127467005,
+      "tp": 26.497265625000008,
+      "uhd": 100.0,
+      "ber": 0.0010616921210141346,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive AMC",
+      "interferer": "none",
+      "mos": 3.076396116720854,
+      "tp": 32.26851728515626,
+      "uhd": 100.0,
+      "ber": 0.0011087472861796468,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive AMC",
+      "interferer": "co_channel",
+      "mos": 3.135020924884345,
+      "tp": 32.263365039062506,
+      "uhd": 100.0,
+      "ber": 0.000997605968984936,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive AMC",
+      "interferer": "adjacent",
+      "mos": 3.1277919570479353,
+      "tp": 32.453998144531255,
+      "uhd": 100.0,
+      "ber": 0.0010731997677606744,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive AMC",
+      "interferer": "impulsive",
+      "mos": 3.0973874024221817,
+      "tp": 32.08303642578125,
+      "uhd": 100.0,
+      "ber": 0.0010971606407493768,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive AMC",
+      "interferer": "jamming",
+      "mos": 3.076043512433309,
+      "tp": 31.650247753906257,
+      "uhd": 100.0,
+      "ber": 0.001181518762046693,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive + RL",
+      "interferer": "none",
+      "mos": 4.120891271267921,
+      "tp": 10.356588755859375,
+      "uhd": 100.0,
+      "ber": 0.0006374446040100418,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive + RL",
+      "interferer": "co_channel",
+      "mos": 4.158508776200518,
+      "tp": 8.599001573828126,
+      "uhd": 100.0,
+      "ber": 0.0002906021710816713,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive + RL",
+      "interferer": "adjacent",
+      "mos": 4.18132316521706,
+      "tp": 8.390668294921873,
+      "uhd": 100.0,
+      "ber": 0.00018972465914028624,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive + RL",
+      "interferer": "impulsive",
+      "mos": 4.1673029737907195,
+      "tp": 10.14754005078125,
+      "uhd": 100.0,
+      "ber": 0.00019993811084552054,
+      "outage": NaN
+    },
+    {
+      "mode": "Adaptive + RL",
+      "interferer": "jamming",
+      "mos": 4.150540728809414,
+      "tp": 10.079085837109375,
+      "uhd": 100.0,
+      "ber": 0.000148230130078085,
+      "outage": NaN
+    }
+  ],
+  "summary": {
+    "Static (64QAM 3/4)": {
+      "avg_mos": 3.1266859811974808,
+      "avg_throughput_mbps": 26.497265625000004,
+      "avg_ber": 0.0009995596135998557
+    },
+    "Adaptive AMC": {
+      "avg_mos": 3.102527982701725,
+      "avg_throughput_mbps": 32.143832929687505,
+      "avg_ber": 0.0010916464851442654
+    },
+    "Adaptive + RL": {
+      "avg_mos": 4.155713383057127,
+      "avg_throughput_mbps": 9.5145769025,
+      "avg_ber": 0.000293187935031121
+    }
+  }
+}
