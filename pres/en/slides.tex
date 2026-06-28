@@ -1,0 +1,118 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Adaptive Signal Optimization for Next-Generation TV Transmission}
+\subtitle{in Dynamic Interference Environments}
+\author{Fernando May Fuentes}
+\institute{IPN UPIITA Mexico \& Beihang University Beijing}
+\date{2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Motivation}
+\begin{itemize}
+\item Next-generation TV (ATSC 3.0, DVB-T2) requires 25+ Mbps for UHD
+\item Spectrum congestion from 5G, Wi-Fi 6/7, IoT
+\item Static transmission parameters cannot adapt to:
+  \begin{itemize}
+  \item Time-varying fading channels
+  \item Co-channel/adjacent channel interference
+  \item Impulsive noise and malicious jamming
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{System Model}
+\textbf{OFDM Parameters:}
+\begin{itemize}
+\item $N = 8192$ subcarriers, $\Delta = 0.25$ guard interval
+\item 8\% pilot overhead, 8 MHz bandwidth
+\item Spectral efficiency: $\eta = \frac{N - N_p}{N} \cdot \frac{m \cdot r_c}{1 + \Delta}$
+\end{itemize}
+
+\textbf{Channel Model:}
+\begin{itemize}
+\item Rayleigh-Lognormal fading with temporal correlation $\rho = 0.85$
+\item 5 interference scenarios: none, co-channel, adjacent, impulsive, jamming
+\item Baseline SNR: 22 dB
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Adaptive Framework}
+\textbf{AMC:} SNR-threshold-driven selection of 5 modulations $\times$ 5 coding rates
+\begin{itemize}
+\item Modulations: BPSK, QPSK, 16-QAM, 64-QAM, 256-QAM
+\item Coding rates: $1/2, 2/3, 3/4, 5/6, 7/8$
+\end{itemize}
+
+\textbf{RL (Q-learning):}
+\begin{itemize}
+\item State: discretized SNR (100 levels)
+\item Action: 8 modulation-coding configurations
+\item Reward: MOS - 0.1 $\cdot$ $\mathbb{1}$[SNR $<$ 8 dB]
+\item Parameters: $\alpha=0.1$, $\gamma=0.9$, $\epsilon=0.2$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Key Results}
+\begin{table}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{Static} & \textbf{AMC} & \textbf{RL} \\
+\midrule
+Avg MOS & 3.13 & 3.10 & \textbf{4.16} \\
+Avg TP (Mbps) & 26.5 & \textbf{32.1} & 9.5 \\
+Avg BER & 1.0e-3 & 1.1e-3 & \textbf{2.5e-4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{Key Findings}
+\begin{itemize}
+\item RL: +33\% MOS, 4$\times$ lower BER vs Static
+\item AMC: +21\% throughput but no MOS gain
+\item RL maintains QoE across all interference types ($\pm$0.9\% variation)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{Per-Interferer MOS Comparison}
+\begin{table}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Interferer} & \textbf{Static} & \textbf{AMC} & \textbf{RL} \\
+\midrule
+None & 3.12 & 3.08 & 4.12 \\
+Co-Channel & 3.10 & 3.14 & 4.16 \\
+Adjacent & 3.15 & 3.13 & 4.18 \\
+Impulsive & 3.15 & 3.10 & 4.17 \\
+Jamming & 3.11 & 3.08 & 4.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RL agent autonomously adapts to interference type, maintaining consistent QoE
+\end{frame}
+
+\begin{frame}{Conclusions}
+\begin{enumerate}
+\item QoE-driven adaptive optimization significantly outperforms static configuration
+\item RL achieves 33\% MOS improvement with 4$\times$ lower BER
+\item AMC improves throughput but not QoE
+\item Results motivate integration of online RL in ATSC 3.0 / DVB-T2 systems
+\end{enumerate}
+
+\textbf{Future work:} Deep RL, multi-user MIMO, cognitive spectrum sharing, SDR validation
+\end{frame}
+
+\end{document}

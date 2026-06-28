@@ -1,0 +1,98 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{动态干扰环境下下一代电视传输的自适应信号优化}
+\author{费尔南多·马耶·富恩特斯}
+\institute{墨西哥国立理工学院 \& 北京航空航天大学}
+\date{2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{研究动机}
+\begin{itemize}
+\item 下一代电视（ATSC 3.0, DVB-T2）对UHD内容需要25+ Mbps
+\item 5G、Wi-Fi 6/7、IoT导致的频谱拥塞
+\item 静态传输参数无法适应：
+  \begin{itemize}
+  \item 时变衰落信道
+  \item 同频/邻频干扰
+  \item 脉冲噪声和恶意干扰
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{系统模型}
+\textbf{OFDM参数:}
+\begin{itemize}
+\item $N = 8192$子载波，$\Delta = 0.25$保护间隔
+\item 8\%导频开销，8 MHz带宽
+\item 频谱效率: $\eta = \frac{N - N_p}{N} \cdot \frac{m \cdot r_c}{1 + \Delta}$
+\end{itemize}
+
+\textbf{信道模型:}
+\begin{itemize}
+\item 瑞利-对数正态衰落，时间相关$\rho = 0.85$
+\item 5种干扰场景：无干扰、同频、邻频、脉冲、恶意干扰
+\item 基线SNR：22 dB
+\end{itemize}
+\end{frame}
+
+\begin{frame}{自适应框架}
+\textbf{AMC:} 基于SNR阈值的5种调制 $\times$ 5种编码率选择
+\begin{itemize}
+\item 调制：BPSK, QPSK, 16-QAM, 64-QAM, 256-QAM
+\item 编码率：$1/2, 2/3, 3/4, 5/6, 7/8$
+\end{itemize}
+
+\textbf{RL (Q学习):}
+\begin{itemize}
+\item 状态：离散化SNR（100级）
+\item 动作：8种调制编码配置
+\item 奖励：MOS - 0.1 $\cdot$ $\mathbb{1}$[SNR $<$ 8 dB]
+\item 参数：$\alpha=0.1$, $\gamma=0.9$, $\epsilon=0.2$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{关键结果}
+\begin{table}
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{指标} & \textbf{静态} & \textbf{AMC} & \textbf{RL} \\
+\midrule
+平均MOS & 3.13 & 3.10 & \textbf{4.16} \\
+平均吞吐量(Mbps) & 26.5 & \textbf{32.1} & 9.5 \\
+平均BER & 1.0e-3 & 1.1e-3 & \textbf{2.5e-4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{block}{关键发现}
+\begin{itemize}
+\item RL：+33\% MOS，4倍更低BER（对比静态）
+\item AMC：+21\%吞吐量但无MOS提升
+\item RL在所有干扰类型下保持一致QoE（$\pm$0.9\%变化）
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}{结论}
+\begin{enumerate}
+\item 以QoE为驱动的自适应优化显著优于静态配置
+\item RL实现了33\%的MOS提升和4倍更低的BER
+\item AMC提高了吞吐量但未提高QoE
+\item 结果推动在ATSC 3.0 / DVB-T2系统中集成在线RL
+\end{enumerate}
+
+\textbf{未来工作：}深度RL、多用户MIMO、认知频谱共享、SDR验证
+\end{frame}
+
+\end{document}
